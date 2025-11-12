@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kitchen Staff Application | Ha-Magriza Restaurant</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #f9f6f1;
+      color: #4a2c13;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background: url(images/"Screenshot 2025-11-11 103110.png") center/contain no-repeat;
+      background-color: #fff;
+      background-position: left ;
+      background-size: 180px;
+      text-align: center;
+      padding: 4rem 1rem 2rem;
+      border-bottom: 0.5px solid #a3561a;
+    }s
+
+    header h1 {
+      font-size: 2rem;
+      color: #5c2c0c;
+      margin: 1rem 0 0.5rem;
+    }
+
+    header p {
+      font-size: 1rem;
+      color: #714c26;
+    }
+
+    main {
+      max-width: 600px;
+      margin: 2rem auto;
+      background: #fff;
+      padding: 2rem;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    h2 {
+      text-align: center;
+      color: #5c2c0c;
+      margin-bottom: 1.5rem;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    label {
+      font-weight: bold;
+    }
+
+    input, select, textarea {
+      padding: 0.75rem;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 1rem;
+      background-color: #fdfbf8;
+    }
+
+    button {
+      background: #a3561a;
+      color: white;
+      padding: 0.75rem;
+      font-size: 1rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #7b3e13;
+    }
+
+    .success-message {
+      background: #d1e7dd;
+      color: #0f5132;
+      padding: 1rem;
+      border-radius: 8px;
+      text-align: center;
+      display: none;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background: #fff8f3;
+      color: #70421b;
+      font-size: 0.9rem;
+      border-top: 2px solid #a3561a;
+    }
+  </style>
+</head>
+<body>
+  <header>
+  <h1>Ha Magriza Indigenous Restaurant & Co-Working Hub</h1>
+  <br> 
+  <p>Where Passion Meets Indigenous Taste.</p>
+  </header>
+
+  <main>
+    <h2>Kitchen Staff Application Form</h2>
+    <form id="jobForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" enctype="multipart/form-data">
+      <label for="name">Full Name:</label>
+      <input type="text" id="name" name="name" required />
+
+      <label for="email">Email Address:</label>
+      <input type="email" id="email" name="_replyto" required />
+
+      <label for="phone">Phone Number:</label>
+      <input type="text" id="phone" name="phone" required />
+
+      <label for="position">Position Applying For:</label>
+      <select id="position" name="position" required>
+        <option value="">-- Select Position --</option>
+        <option value="Chef">Chef</option>
+        <option value="Cook">Cook</option>
+        <option value="Dishwasher">Dishwasher</option>
+        <option value="Kitchen Assistant">Kitchen Assistant</option>
+        <option value="Waiter/Waitress">Waiter / Waitress</option>
+      </select>
+
+      <label for="experience">Work Experience:</label>
+      <textarea id="experience" name="experience" rows="4" placeholder="Briefly describe your experience..." required></textarea>
+
+      <label for="cv">Upload CV:</label>
+      <input type="file" id="cv" name="attachment" accept=".pdf,.doc,.docx" />
+
+      <button type="submit">Submit Application</button>
+    </form>
+
+    <div class="success-message" id="successMessage">
+      ✅ Your application has been submitted successfully! Thank you.
+    </div>
+  </main>
+
+  <footer>
+    © <span id="year"></span> Ha-Magriza Indigenous Restaurant & Co-working Hub  
+    <br>
+    Email: <a href="mailto:hamagriza@gmail.com">hamagriza@gmail.com</a>
+    Contact: +27 81 563 5801
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const form = document.getElementById("jobForm");
+    const successMessage = document.getElementById("successMessage");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const formData = new FormData(form);
+      const action = form.getAttribute("action");
+
+      const response = await fetch(action, {
+        method: "POST",
+        body: formData,
+        headers: { Accept: "application/json" },
+      });
+
+      if (response.ok) {
+        form.reset();
+        successMessage.style.display = "block";
+      } else {
+        alert("Something went wrong. Please try again later.");
+      }
+    });
+  </script>
+</body>
+</html>
